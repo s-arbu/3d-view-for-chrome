@@ -1,0 +1,8 @@
+# System & IDE files
+.DS_Store
+.vscode/
+.idea/
+
+# Python traces
+__pycache__/
+*.py[c]

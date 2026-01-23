@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "3D View for Chrome",
+  "version": "1.0",
+  "description": "Visualizes the DOM stacking contexts in a 3D view, similar to Microsoft Edge's 3D View.",
+  "icons": {
+    "16": "src/icons/icon16.png",
+    "32": "src/icons/icon32.png",
+    "48": "src/icons/icon48.png",
+    "128": "src/icons/icon128.png"
+  },
+  "devtools_page": "devtools.html",
+  "permissions": [
+    "scripting",
+    "activeTab"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["src/content_script.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ]
+}
