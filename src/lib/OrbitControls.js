@@ -43,7 +43,7 @@ class OrbitControls extends EventDispatcher {
     this.enableZoom = true;
     this.zoomSpeed = 1.0;
     this.enableRotate = true;
-    this.rotateSpeed = 1.0;
+    this.rotateSpeed = 0.5;
     this.enablePan = true;
     this.panSpeed = 1.0;
     this.screenSpacePanning = true;

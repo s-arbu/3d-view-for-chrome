@@ -4,7 +4,6 @@ import { OrbitControls } from './lib/OrbitControls.js';
 let scene, camera, renderer, controls;
 let raycaster, mouse;
 let layersGroup;
-let isAnimating = false;
 let pointerDownTime = 0;
 let pointerDownX = 0;
 let pointerDownY = 0;
@@ -12,8 +11,6 @@ let pointerDownY = 0;
 const canvasContainer = document.getElementById('canvas-container');
 const btnSnapshot = document.getElementById('btn-snapshot');
 const btnReset = document.getElementById('btn-reset');
-const btnLayers = document.getElementById('btn-layers');
-const btnSettings = document.getElementById('btn-settings');
 const loadingIndicator = document.getElementById('loading');
 
 const TAB_ID = chrome.devtools.inspectedWindow.tabId;
@@ -68,8 +65,6 @@ function init() {
   
   if (btnSnapshot) btnSnapshot.addEventListener('click', requestSnapshot);
   if (btnReset) btnReset.addEventListener('click', resetCamera);
-  if (btnLayers) btnLayers.addEventListener('click', () => console.log('Layers toggle clicked'));
-  if (btnSettings) btnSettings.addEventListener('click', () => console.log('Settings clicked'));
 
   layersGroup = new THREE.Group();
   scene.add(layersGroup);

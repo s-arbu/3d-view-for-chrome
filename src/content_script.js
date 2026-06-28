@@ -46,7 +46,6 @@
     
     if (!isVisible(rect)) return;
     
-    const computedStyle = window.getComputedStyle(node);
     const stackingInfo = getStackingContextInfo(node);
     
     if (!node.dataset.view3dId) {
@@ -58,25 +57,16 @@
       x: rect.x,
       y: rect.y,
       width: rect.width,
-      height: rect.height,
-      top: rect.top,
-      left: rect.left
+      height: rect.height
     };
 
     const layerData = {
-      id: id,
+      id,
       tagName: node.tagName.toLowerCase(),
       rect: serializeRect,
-      style: {
-        backgroundColor: computedStyle.backgroundColor,
-        backgroundImage: computedStyle.backgroundImage,
-        opacity: computedStyle.opacity,
-        zIndex: computedStyle.zIndex,
-        position: computedStyle.position
-      },
-      depth: depth,
-      stackingInfo: stackingInfo,
-      parentId: parentId
+      depth,
+      stackingInfo,
+      parentId
     };
 
     array.push(layerData);
