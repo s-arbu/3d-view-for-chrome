@@ -1,85 +1,84 @@
+<div align="center">
+
 # 🌐 3D View: DOM Stacking Context Visualizer
 
+**Stop guessing Z-indexes. Start seeing your DOM in true 3D.**
+
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
-[![Version](https://img.shields.io/badge/version-1.0.0-green.svg)](https://github.com/your-username/3d-view)
-[![Chrome Extension](https://img.shields.io/badge/Chrome-Extension-orange.svg)](https://chrome.google.com/webstore)
-[![Three.js](https://img.shields.io/badge/Three.js-Visualizer-black.svg)](https://threejs.org)
+[![Version](https://img.shields.io/badge/version-1.0.1-green.svg)](https://github.com/s-arbu/3d-view-for-chrome/releases)
+[![Platform: Chromium](https://img.shields.io/badge/Platform-Chromium-lightgrey.svg)](/)
+[![Three.js Engine](https://img.shields.io/badge/Powered_by-Three.js-black.svg)](https://threejs.org)
 
-**3D View** is a high-performance Chrome DevTools extension that visualizes the DOM's stacking contexts (Z-index, nesting) in a stunning 3D interface. It brings the beloved "3D View" functionality from Microsoft Edge DevTools to Chrome, enabling developers to debug complex layouts and Z-index issues with ease.
+*A high-performance DevTools extension that brings the beloved "3D View" functionality to any Chromium browser. Debug layouts, stacking contexts, and nesting issues with an interactive, real-time 3D interface.*
 
-![3D View Mockup](./assets/mockup.png)
+<br/>
+<img src="./assets/mockup.png" alt="3D View Mockup" width="300"/>
+</div>
 
 ---
 
+## 🛑 The Problem vs. 💡 The Solution
+
+**The Problem:** Debugging overlapping elements, mysterious `z-index` bugs, and deep DOM nesting using the standard 2D inspector is frustrating and time-consuming.  
+**The Solution:** **3D View** extracts your page's CSS stacking contexts (z-index, absolute positioning, opacity) and renders them along the Y-axis. You can literally *see* what's blocking what.
+
 ## ✨ Features
 
-- **🔍 Depth Visualization**: See your website's layers stacked along the Y-axis based on their stacking context and Z-index.
-- **🖱️ Interactive Controls**: Smooth rotation, panning, and zooming powered by Three.js `OrbitControls`.
-- **🎯 Element Selection**: Click any 3D layer to instantly highlight and select the corresponding element in the Chrome "Elements" panel.
-- **🔄 Real-time Snapshots**: Quickly refresh the 3D representation to reflect the latest DOM changes.
-- **🎨 Nesting-Based Color Coding**: Layers are color-coded based on their depth in the DOM tree for better visual hierarchy.
+* **🔍 Depth Visualization:** See layers stacked perfectly based on their true DOM stacking context.
+* **🖱️ Smooth Controls:** Rotate, pan, and zoom effortlessly powered by Three.js `OrbitControls`.
+* **🎯 DevTools Integration:** Click any 3D layer to instantly highlight and jump to its source in the standard "Elements" panel.
+* **🔄 Real-time Snapshots:** Hit refresh to immediately reflect new DOM/CSS changes.
+* **🎨 Nesting Colors:** Layers are automatically color-coded by DOM depth for a clear visual hierarchy.
 
-## 🚀 Quick Start
+---
 
-### Installation
+## 🚀 Installation (No Web Store Required)
 
-1. Download or clone this repository to your local machine.
-2. Open Chrome and navigate to `chrome://extensions`.
-3. Enable **Developer mode** using the toggle in the top-right corner.
-4. Click the **Load unpacked** button.
-5. Select the `3d-view` folder (the root directory containing `manifest.json`).
+Since this extension is distributed directly via GitHub to ensure rapid updates, installation takes just 30 seconds via your browser's Developer Mode.
 
-### Usage
+1. Go to the **[Releases](../../releases)** section on the right sidebar of this repository.
+2. Download the latest `3d-view-vX.X.X.zip` file under "Assets".
+3. Extract the ZIP file into a folder on your computer.
+4. Open your Chromium browser (Chrome, Brave, Edge, etc.) and navigate to: `chrome://extensions` (or `brave://extensions`).
+5. Toggle **Developer mode** ON (usually in the top right corner).
+6. Click **Load unpacked** (top left) and select the folder you just extracted.
 
-1. Navigate to any website you want to inspect (e.g., [GitHub](https://github.com)).
-2. Open **Chrome DevTools** (`F12` or `Right Click > Inspect`).
-3. Locate the **"3D View"** tab in the top navigation panel.
-    - *Tip: If it's hidden, click the `>>` overflow menu.*
-4. The extension will automatically generate a 3D snapshot of the page.
-5. **Navigation**:
-    - **Rotate**: `Left Click + Drag`
-    - **Pan**: `Right Click + Drag`
-    - **Zoom**: `Scroll Wheel`
-    - **Inspect**: `Left Click` on a layer to jump to its source in the Elements tab.
+*That's it! The extension is now installed in your DevTools.*
 
-## 🛠️ Built With
+---
 
-- **[Three.js](https://threejs.org/)** - 3D Engine for rendering the web layers.
-- **Vanilla JavaScript** - Core logic for DOM traversal and stacking context calculation.
-- **CSS3** - For the DevTools panel interface styling.
-- **Chrome Extension API (MV3)** - Integration with DevTools and messaging.
+## 🎮 Usage Guide
 
-## 📂 Project Structure
+1. Navigate to any website you want to debug.
+2. Open **DevTools** (`F12` or `Right Click > Inspect`).
+3. Click on the new **"3D View"** tab in the top navigation bar of DevTools. *(Tip: If you don't see it, click the `>>` overflow menu).*
+4. The 3D snapshot will generate automatically.
 
-```text
-3d-view/
-├── assets/             # Images and design assets
-├── src/
-│   ├── lib/            # Local dependencies (Three.js, OrbitControls)
-│   ├── icons/          # Extension icons
-│   ├── content_script.js# DOM data extraction logic
-│   ├── devtools.js     # DevTools panel registration
-│   ├── panel.js        # Main 3D rendering application
-│   └── panel.html      # UI structure for the 3D panel
-├── manifest.json       # Extension configuration
-└── README.md           # Project documentation
-```
+**Navigation Controls:**
 
-## 🧠 How it Works
+* **Rotate:** `Left Click + Drag`
+* **Pan:** `Right Click + Drag`
+* **Zoom:** `Scroll Wheel`
+* **Inspect Element:** `Left Click` on any floating layer to jump to it in the Elements tab.
 
-The extension uses a specialized **Content Script** to traverse the active page's DOM. It calculates the effective stacking level of each element by analyzing:
+---
 
-1. `z-index` values.
-2. Positioning (`absolute`, `relative`, `fixed`, `sticky`).
-3. Opacity and other CSS properties that trigger new stacking contexts.
-4. Nesting depth.
+## 🧠 Architecture & How it Works
 
-This data is then sent to the **DevTools Panel**, where **Three.js** renders it as a series of 3D boxes with appropriate dimensions and coordinates.
+The extension operates with strict separation of concerns for maximum performance:
+
+1. **Content Script:** Traverses the active page's DOM. It calculates the effective stacking level by analyzing `z-index`, CSS positioning (`absolute`, `relative`, `fixed`), opacity triggers, and nesting depth.
+2. **DevTools Panel (`panel.js`):** Receives the parsed DOM data and utilizes **Three.js** to render it as a series of interactable 3D meshes with precise dimensions.
+
+## 🤝 Contributing
+
+Contributions, issues, and feature requests are highly welcome!
+Feel free to check the [issues page](../../issues) if you want to contribute. When submitting a Pull Request, please ensure your code is performant, as the rendering loop needs to stay smooth.
 
 ## 📄 License
 
 Distributed under the MIT License. See `LICENSE` for more information.
 
----
-
-*Built with ❤️ for web developers.*
+<div align="center">
+  <i>Built with ❤️ for web developers.</i>
+</div>
